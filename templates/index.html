@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Enterprise IT Support AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                AI
+            </div>
+
+            <div>
+                <h1>IT Support AI</h1>
+                <span>Agentic RAG System</span>
+            </div>
+
+        </div>
+
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="status-card">
+
+            <div class="status-header">
+                <span>System Status</span>
+
+                <span
+                    id="statusDot"
+                    class="status-dot checking"
+                ></span>
+            </div>
+
+            <div
+                id="statusText"
+                class="status-text"
+            >
+                Checking API...
+            </div>
+
+        </div>
+
+
+        <!-- ARCHITECTURE -->
+
+        <div class="sidebar-section">
+
+            <div class="section-label">
+                AGENT PIPELINE
+            </div>
+
+            <div class="pipeline">
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">01</span>
+                    <span>Router</span>
+                </div>
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">02</span>
+                    <span>Knowledge Base</span>
+                </div>
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">03</span>
+                    <span>Evidence Grading</span>
+                </div>
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">04</span>
+                    <span>Web Search</span>
+                </div>
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">05</span>
+                    <span>Query Rewrite</span>
+                </div>
+
+                <div class="pipeline-item">
+                    <span class="pipeline-number">06</span>
+                    <span>Final Answer</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOCUMENT INGESTION -->
+
+        <div class="sidebar-section ingest-section">
+
+            <div class="section-label">
+                KNOWLEDGE BASE
+            </div>
+
+            <label
+                for="documentInput"
+                class="upload-box"
+            >
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <div>
+
+                    <strong>
+                        Upload Document
+                    </strong>
+
+                    <small>
+                        PDF, TXT, DOCX, MD
+                    </small>
+
+                </div>
+
+            </label>
+
+            <input
+                type="file"
+                id="documentInput"
+                hidden
+                accept=".pdf,.txt,.docx,.md"
+            >
+
+
+            <input
+                type="password"
+                id="adminKey"
+                class="admin-input"
+                placeholder="Admin key"
+            >
+
+
+            <button
+                id="uploadButton"
+                class="upload-button"
+            >
+                Index Document
+            </button>
+
+
+            <div
+                id="uploadStatus"
+                class="upload-status"
+            ></div>
+
+        </div>
+
+
+        <div class="sidebar-footer">
+
+            <span>Enterprise IT Support</span>
+
+            <span>v1.0</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="eyebrow">
+                    AI OPERATIONS
+                </div>
+
+                <h2>
+                    Enterprise IT Support Assistant
+                </h2>
+
+                <p>
+                    Ask questions against your private knowledge base
+                    with intelligent web fallback.
+                </p>
+
+            </div>
+
+            <div class="topbar-badge">
+                <span class="pulse"></span>
+                Agent Online
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+
+        <section
+            id="chatContainer"
+            class="chat-container"
+        >
+
+            <!-- WELCOME -->
+
+            <div
+                id="welcomeScreen"
+                class="welcome-screen"
+            >
+
+                <div class="welcome-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    How can I help?
+                </h3>
+
+                <p>
+                    Ask about company policies, internal IT procedures,
+                    documentation, or technical concepts.
+                </p>
+
+
+                <div class="suggestions">
+
+                    <button
+                        class="suggestion"
+                        data-question="What is the employee leave policy?"
+                    >
+                        Employee leave policy
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="What should I do if I cannot access my corporate account?"
+                    >
+                        Account access issue
+                    </button>
+
+                    <button
+                        class="suggestion"
+                        data-question="What is Agentic RAG?"
+                    >
+                        Explain Agentic RAG
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXECUTION PANEL -->
+
+        <section
+            id="executionPanel"
+            class="execution-panel hidden"
+        >
+
+            <div class="execution-header">
+
+                <div>
+
+                    <div class="execution-title">
+                        Agent Execution
+                    </div>
+
+                    <div class="execution-subtitle">
+                        LangGraph workflow trace
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="sourceBadge"
+                    class="source-badge"
+                >
+                    —
+                </div>
+
+            </div>
+
+
+            <div
+                id="traceContainer"
+                class="trace-container"
+            ></div>
+
+
+            <div
+                id="queryRewriteContainer"
+                class="query-rewrite hidden"
+            >
+
+                <span class="query-label">
+                    CURRENT QUERY
+                </span>
+
+                <span
+                    id="currentQuery"
+                    class="query-value"
+                ></span>
+
+            </div>
+
+        </section>
+
+
+        <!-- INPUT -->
+
+        <div class="input-wrapper">
+
+            <div class="input-box">
+
+                <textarea
+                    id="questionInput"
+                    rows="1"
+                    placeholder="Ask your IT support question..."
+                ></textarea>
+
+
+                <button
+                    id="sendButton"
+                    class="send-button"
+                    title="Send"
+                >
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div class="input-footer">
+
+                <span>
+                    Enterprise IT Support Agent
+                </span>
+
+                <span>
+                    Press Enter to send
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script
+    src="{{ url_for('static', path='js/app.js') }}"
+></script>
+
+</body>
+</html>
